@@ -1,10 +1,11 @@
 const {test,expect}=require("@playwright/test");
+test.describe.configure({mode:'parallel'}) // runs parallely
 test("First playwright test",async function() // Older method of defining test case
 {
 })
 // {browser} parameter is called fixture
 // 1. browser   context
-test("Brower context playwright test", async({browser})=>{
+test("@web Brower context playwright test", async({browser})=>{
 const context=await browser.newContext() //context object created
 const page = await context.newPage() // page object is created > refers to new tab
 await page.goto("https://www.google.com")
@@ -38,7 +39,7 @@ for(let i=0;i<count;i++){
    break; //multiple selector with same name
     }
 }
-await page.pause()
+
 })
 //.only - runs only this test case. Here we dont see browser , only 
 
@@ -47,7 +48,7 @@ test("page playwright test",async({page})=>{
 await page.goto("https://www.google.com")
 console.log(await page.title())
 await expect(page).toHaveTitle("Google")
-await page.pause()  // page waits without closing and inspector opens
+  // page waits without closing and inspector opens
 })
 //npx playwright test --headed  to display the browser 
 //Assertion is a conditional check 
@@ -87,7 +88,7 @@ await page.locator(".list-group-item").nth(0).click()
 await page.locator("#single-input-field").fill("Hello World")
 await page.locator("#button-one").click()
 await expect(page.locator("#message-one")).toHaveText("Your Message : Hello World")
-await page.pause()
+
 })
 
 //Child Window & New Tab. Here browser context is to be used because session needs to be handled individually
@@ -103,7 +104,7 @@ const [newPage] =await Promise.all([
 const newTab = await context.newPage()
 await newTab.goto("https://www.github.com")
 console.log("Child Window and New Tab Opened Successfully !!")
-await page.pause()
+
 
 //codegen : Advanced feature of playWroight  
 })// import { test, expect } from '@playwright/test';
@@ -167,7 +168,7 @@ await page.getByRole("link",{name:"Simple Form Demo"}).click()
 await page.getByPlaceholder("Message").fill("Hello World") 
 await page.getByRole("button",{name:"Show Message"}).click()
 await expect(page.getByText("Your Message : Hello World")).toBeVisible()
-await page.pause()
+
 })
 
 const year=1997
@@ -196,5 +197,5 @@ test("Calendar Validation",async({page})=>{
     await page.getByText(year.toString(),{exact:true}).click()//year selection
     await page.locator(".month").nth(month-1).click() // month selection, month is string in calendar but we have defined as number
     await page.getByText(date.toString(),{exact:true}).click()
-    await page.pause()
+   
 })

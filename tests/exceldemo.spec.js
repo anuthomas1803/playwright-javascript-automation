@@ -1,7 +1,7 @@
 const{test,expect}= require("@playwright/test")
 const ExcelJS = require("exceljs")
 
-test("Download and Edit Excel", async({page})=>{
+test("Excel File Download, Data Read/Write and Upload", async({page})=>{
     await page.goto("https://selenium.qabible.in/")
     await page.getByRole("link",{name:"Table"}).click()
     await page.getByRole("link",{name: "Table Data Download"}).click() 
@@ -13,10 +13,7 @@ test("Download and Edit Excel", async({page})=>{
     console.log("Download completed");
 
    await writeExcelFile("C:/Users/anuth/Downloads/assignment.xlsx","Bradley Greer","Toronto")
-   await page.pause()
-})
-
-test.only("Upload Excel", async({page})=>{
+  
 await page.goto("https://the-internet.herokuapp.com/upload")
 const fileChooserPromise = page.waitForEvent("filechooser")
 await page.locator("#file-upload").click(); 
@@ -25,7 +22,7 @@ await fileChooser.setFiles("C:/Users/anuth/Downloads/assignment.xlsx");
 
 await page.locator("#file-submit").click();
 await expect(page.getByText("File Uploaded!")).toBeVisible()
-await page.pause()
+
 })
 
 async function writeExcelFile(filePath,selectValue,changeValue){

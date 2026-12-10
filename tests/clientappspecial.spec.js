@@ -37,5 +37,6 @@ test("Clientapp login using special locators", async({page})=>{
    console.log(await page.getByText("Item total:").textContent())
    await page.getByRole("button",{name:"finish"}).click()
    await expect(page.getByText("Thank you for your order!")).toBeVisible()
-   await page.pause()
+   
 })
+//copy prompt : first implementation of AI

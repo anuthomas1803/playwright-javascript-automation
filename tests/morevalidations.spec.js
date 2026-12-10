@@ -31,7 +31,7 @@ test("Popup validations", async ({ page }) => {
         console.log(dialog.message());
     })
     await page.getByRole("button", { name: "Click for Prompt Box" }).click(); // Click the button that triggers the prompt
-   await page.pause();
+  
 });
 //Screenshots
 test("Screenshot" ,async({page})=>{
@@ -43,7 +43,7 @@ test("Screenshot" ,async({page})=>{
     await page.screenshot({path:'error1.png'}) //screenshot of page
 })
 //Image based comparison
-test.only("Visual Comparison",async({page})=>{
+test("Visual Comparison",async({page})=>{
 await page.goto("https://www.saucedemo.com/")
 expect(await page.screenshot()).toMatchSnapshot('saucedemo.png')
 })
